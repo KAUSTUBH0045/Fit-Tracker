@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FitTracker</title>
+
+
+    <!-- Favicon -->
+
+    <link
+        href="{{ url_for('static', filename='images/icon.jpeg') }}"
+        rel="icon"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="{{ url_for('static', filename='styles/login.css') }}"
+    >
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+    <style>
+
+        body {
+
+            background-image: url("{{ url_for('static', filename='images/2nd.jpg') }}");
+
+            background-repeat: no-repeat;
+
+            background-size: cover;
+
+            opacity: 1.5;
+
+            text-align: center;
+
+            font-size: 25px;
+
+        }
+
+
+        div {
+
+            text-align: center;
+
+        }
+
+
+        ul {
+
+            display: inline-block;
+
+            text-align: left;
+
+        }
+
+
+        h1 {
+
+            text-decoration: underline;
+
+            font-size: 30px;
+
+        }
+
+
+        table {
+
+            width: 50%;
+
+            border-collapse: collapse;
+
+        }
+
+
+        td {
+
+            border: 3px solid white;
+
+            padding: 8px;
+
+            text-align: center;
+
+            color: white;
+
+        }
+
+
+        th {
+
+            background-color: #f9f5f5;
+
+        }
+
+
+        h1:hover {
+
+            background-color: black;
+
+        }
+
+
+        .workout-table {
+
+            margin: auto;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <header
+        id="header"
+        class="header d-flex align-items-center fixed-top"
+    >
+
+        <div
+            class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between"
+        >
+
+
+            <!-- Logo -->
+
+            <a
+                href="{{ url_for('index') }}"
+                class="logo d-flex align-items-center"
+            >
+
+                <h1 class="sitename">
+
+                    <img
+                        src="{{ url_for('static', filename='images/icon.jpeg') }}"
+                        alt="FitTracker Logo"
+                    >
+
+                    Fit<span>Tracker</span>
+
+                </h1>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <nav
+                class="navmenu"
+                id="navmenu"
+            >
+
+                <ul>
+
+                    <li>
+
+                        <a
+                            href="{{ url_for('afterlogin') }}"
+                            class="active"
+                        >
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            href="{{ url_for('contact') }}"
+                        >
+
+                            Contact
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            href="{{ url_for('logout') }}"
+                        >
+
+                            Logout
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- Workout Split -->
+
+    <div class="container">
+
+
+        <div
+            class="row"
+            style="padding-top: 8%;"
+        >
+
+            <div class="col-12">
+
+                <marquee
+                    direction="right"
+                    style="
+                        height: 50px;
+                        font-size: xx-large;
+                        color: white;
+                    "
+                    scrollamount="16"
+                >
+
+                    -----WORKOUT SPLIT-----
+
+                </marquee>
+
+            </div>
+
+
+            <div class="col-12">
+
+                <h1 style="color: beige;">
+
+                    WORKOUT-SPLIT
+
+                </h1>
+
+
+                <br>
+
+
+                <table class="workout-table">
+
+
+                    <tr>
+
+                        <th
+                            style="
+                                background-color: rgb(250, 246, 246);
+                                font-size: x-large;
+                                border: 3px solid black;
+                            "
+                        >
+
+                            DAY
+
+                        </th>
+
+
+                        <th
+                            style="
+                                background-color: rgb(235, 234, 234);
+                                font-size: x-large;
+                                border: 3px solid black;
+                            "
+                        >
+
+                            MUSCLE TO BE TARGETED
+
+                        </th>
+
+
+                        <th
+                            style="
+                                background-color: rgb(247, 245, 245);
+                                font-size: x-large;
+                                border: 3px solid black;
+                            "
+                        >
+
+                            EXERCISES
+
+                        </th>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Monday</td>
+
+                        <td>Back</td>
+
+                        <td>
+                            Bent-over rows,
+                            Lat pull down,
+                            Cable pull over
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Tuesday</td>
+
+                        <td>Chest</td>
+
+                        <td>
+                            Incline DB press,
+                            Flat bench press,
+                            Pec-dec fly
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Wednesday</td>
+
+                        <td>Arms</td>
+
+                        <td>
+                            Barbell curls,
+                            Incline DB curls,
+                            Hammer curls,
+                            Tricep pushdown,
+                            Overhead tricep extension
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Thursday</td>
+
+                        <td>Legs</td>
+
+                        <td>
+                            Leg extensions,
+                            Free squats,
+                            Lunges,
+                            Leg press,
+                            Calf raises
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Friday</td>
+
+                        <td>Shoulder</td>
+
+                        <td>
+                            Shoulder press,
+                            Lateral Raises,
+                            Rear delt fly,
+                            Shrugs
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Saturday</td>
+
+                        <td>Abs</td>
+
+                        <td>
+                            Plank,
+                            Russian twist,
+                            Bicycle crunch
+                        </td>
+
+                    </tr>
+
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Tawk.to -->
+
+    <script type="text/javascript">
+
+        var Tawk_API = Tawk_API || {};
+
+        var Tawk_LoadStart = new Date();
+
+
+        (function () {
+
+            var s1 = document.createElement("script");
+
+            var s0 = document.getElementsByTagName("script")[0];
+
+
+            s1.async = true;
+
+
+            s1.src =
+                'https://embed.tawk.to/67f4f8f5538de91914fcedeb/1ioaep0bn';
+
+
+            s1.charset = 'UTF-8';
+
+
+            s1.setAttribute('crossorigin', '*');
+
+
+            s0.parentNode.insertBefore(s1, s0);
+
+        })();
+
+    </script>
+
+
+</body>
+
+</html>
