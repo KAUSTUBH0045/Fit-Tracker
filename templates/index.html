@@ -742,39 +742,39 @@
       event.preventDefault();
 
 
-      fetch("{{ url_for('enroll_challenge') }}", {
+    //   fetch("{{ url_for('enroll_challenge') }}", {
 
-        method: "POST",
+    //     method: "POST",
 
-        headers: {
-          "Content-Type": "application/json"
-        },
+    //     headers: {
+    //       "Content-Type": "application/json"
+    //     },
 
-        body: JSON.stringify({
+    //     body: JSON.stringify({
 
-          challenge_name: challenge
+    //       challenge_name: challenge
 
-        })
+    //     })
 
-      })
+    //   })
 
-      .then(response => response.json())
+    //   .then(response => response.json())
 
-      .then(data => {
+    //   .then(data => {
 
-        alert(data.message);
+    //     alert(data.message);
 
-      })
+    //   })
 
-      .catch(error => {
+    //   .catch(error => {
 
-        console.error("Error:", error);
+    //     console.error("Error:", error);
 
-        alert("Something went wrong!");
+    //     alert("Something went wrong!");
 
-      });
+    //   });
 
-    }
+     }
 
   </script>
 

@@ -7,10 +7,17 @@ app = Flask(__name__)
 app.secret_key = "your_secret_key"
 
 # ---------------- MYSQL CONFIG ----------------
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''     # put your XAMPP root password here if any
-app.config['MYSQL_DB'] = 'fittracker'
+# app.config['MYSQL_HOST'] = 'localhost'
+# app.config['MYSQL_USER'] = 'root'
+# app.config['MYSQL_PASSWORD'] = ''     # put your XAMPP root password here if any
+# app.config['MYSQL_DB'] = 'fittracker'
+import os
+
+app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST')
+app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER')
+app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD')
+app.config['MYSQL_DB'] = os.environ.get('MYSQL_DATABASE')
+app.config['MYSQL_PORT'] = 3306
 app.config['MYSQL_CURSORCLASS'] = 'DictCursor'
 
 mysql = MySQL(app)
@@ -48,10 +55,15 @@ def get_diet_plan(maintenance_calories):
 def index():
     return render_template('index.html')
 
+# signup page
+@app.route('/signupkr')
+def signupkr():
+    return render_template('usersignup.html')
+
 # Login page
 @app.route('/login')
 def login():
-    return render_template('login.html')
+    return render_template('userlogin.html')
 
 # Signup page (GET shows form, POST registers)
 @app.route('/signup', methods=['GET', 'POST'])
@@ -152,7 +164,7 @@ def user_dashboard():
     challenge = cur.fetchone()
     cur.close()
 
-    return render_template('userlogin.html', challenge=challenge)
+    return render_template('afterlogin.html', challenge=challenge)
 
 # ---------------- CHALLENGE API ROUTES ----------------
 @app.route('/enroll_challenge', methods=['POST'])
@@ -273,7 +285,26 @@ def contact():
 
 @app.route('/afterlogin')
 def afterlogin():
-    return render_template('afterlogin.html')
+
+    if 'user_id' not in session:
+        return redirect('login')
+
+    user_id = session['user_id']
+
+    cur = mysql.connection.cursor()
+
+    cur.execute(
+        "SELECT id, username, role FROM users WHERE id=%s",
+        (user_id,)
+    )
+
+    user = cur.fetchone()
+
+    cur.close()
+
+    return render_template(
+        'afterlogin.html',user=user
+    )
 
 @app.route('/lol')
 def lol():
